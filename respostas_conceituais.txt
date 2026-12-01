@@ -1,0 +1,37 @@
+Questões conceituais — Cadastro Assíncrono com XMLHttpRequest
+
+1. O que é uma requisição HTTP?
+Uma requisição HTTP é uma mensagem enviada pelo cliente (navegador) ao servidor
+para solicitar um recurso ou enviar dados. Ela contém método (GET, POST etc.),
+URL, cabeçalhos e, em alguns casos, um corpo com informações.
+
+2. Qual é a função do objeto XMLHttpRequest?
+O XMLHttpRequest permite que o JavaScript faça requisições HTTP ao servidor de
+forma assíncrona, sem recarregar a página. Com ele é possível enviar dados,
+receber respostas e atualizar apenas partes da interface.
+
+3. Qual a diferença entre os métodos GET e POST?
+GET é usado principalmente para consultar/obter dados e envia parâmetros na URL.
+POST é usado para enviar dados ao servidor (cadastro, alteração etc.), normalmente
+no corpo da requisição, sendo mais adequado para informações sensíveis ou volumes
+maiores.
+
+4. O que significam readyState === 4 e status === 200?
+readyState === 4 indica que a requisição foi concluída (a resposta chegou por
+completo). status === 200 indica que o servidor processou a solicitação com
+sucesso (código HTTP OK).
+
+5. Descreva o caminho percorrido pelos dados desde o clique em Cadastrar até a
+mensagem aparecer na página.
+O usuário preenche o formulário e clica em Cadastrar. O JavaScript intercepta o
+submit com preventDefault(), monta a string dos campos e envia via XMLHttpRequest
+(POST) para cadastrar.php. O PHP valida os dados, grava em alunos.txt se estiver
+tudo correto e devolve uma mensagem de sucesso ou erro. Quando readyState === 4 e
+status === 200, o JavaScript coloca essa mensagem na DIV #mensagem.
+
+6. Qual a principal diferença entre esta implementação e um formulário HTML
+tradicional enviado diretamente ao PHP?
+No formulário tradicional, o navegador recarrega a página inteira a cada envio.
+Nesta implementação assíncrona, a página permanece aberta: só a área de mensagem
+(e a listagem, quando solicitada) é atualizada dinamicamente com a resposta do
+servidor.

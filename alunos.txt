@@ -1,0 +1,2 @@
+20261001|Joao da Silva|joao@email.com|Sistemas de Informacao|3
+20261002|Maria Souza|maria@email.com|ADS|2
